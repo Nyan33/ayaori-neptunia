@@ -1,0 +1,7 @@
+/build*/
+/out/
+/.cache/
+/CMakeUserPresets.json
+*.user
+*.ayplug/
+*.ayplug.sha256

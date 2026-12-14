@@ -1,0 +1,28 @@
+name: Neptunia Windows x64
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  module:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - name: Check out Neptunia
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check out the pinned public reference host
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: Nyan33/ayaori-plugin-sdk
+          ref: de7101030157652eaa97f754b31d0857cce4505e
+          path: reference-sdk
+          persist-credentials: false
+      - name: Build with MSVC x64, load the installed DLL and verify audio recall
+        shell: pwsh
+        run: |
+          cmake -DPLATFORM=x64 -DSDK_SOURCE=reference-sdk -DJOBS=2 -P verify.cmake
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
