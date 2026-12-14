@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 cmake_minimum_required(VERSION 3.20)
-project(Neptunia VERSION 0.2.0 LANGUAGES CXX)
+project(Neptunia VERSION 1.0.0 LANGUAGES CXX)
 
 set(_standalone OFF)
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)

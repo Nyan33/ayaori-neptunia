@@ -14,6 +14,20 @@ There are two ways to use the **same C++20 engine**:
   is audio and control code only. It is not VST, a standalone synth, or a
   way to open a custom editor in every host.
 
+## Native packages
+
+Choose the Windows x64 or Linux x64 `.ayplug.zip` from
+[Releases](https://github.com/Nyan33/ayaori-neptunia/releases).
+Verify the archive against the adjacent `.zip.sha256`, extract it, and
+keep the **Neptunia.ayplug** folder intact. A compatible ABI 2 host needs
+the folder and an independently trusted module hash, not the ZIP or the
+DLL alone. The folder contains the effect, not the Studio editor.
+
+Pushing a stable `vMAJOR.MINOR.PATCH` tag matching the CMake version or
+running **Release Neptunia** manually on `main` builds and tests both
+platforms. The manual path creates a new tag at the tested commit only
+after both checks pass. Neither path replaces a published release.
+
 ## Play a part in Studio
 
 In a build that includes the bundled effect:

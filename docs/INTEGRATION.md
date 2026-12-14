@@ -103,10 +103,10 @@ The host owns port matching; do not map MIDI port numbers to key controls.
 Both formats use a little-endian tag, 32-bit schema version 1 and 32-bit
 record count, followed by stable ID / IEEE-754 binary32 pairs.
 
-| Module | Tag | Count | Bytes | Read by 0.2.0 |
+| Module | Tag | Count | Bytes | Read by 1.0.0 |
 | --- | --- | --- | --- | --- |
 | 0.1.0 | NPT1 | 6 | 60 | 8201–8206 retained; 8207 and 8208 reset to 0 |
-| 0.2.0 | NPT2 | 8 | 76 | All eight restored exactly, irrespective of record order |
+| 0.2.0 / 1.0.0 | NPT2 | 8 | 76 | All eight restored exactly, irrespective of record order |
 
 Load either format with the normal state callback. The next save writes
 NPT2; use a different file if 0.1.0 still needs the old one. A valid load
