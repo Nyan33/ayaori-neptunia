@@ -14,6 +14,10 @@ There are two ways to use the **same C++20 engine**:
   is audio and control code only. It is not VST, a standalone synth, or a
   way to open a custom editor in every host.
 
+![Neptunia in Studio with F# natural minor selected and a MIDI target of G4](docs/screenshots/neptunia.png)
+
+*The Studio editor shown here is not included in the `.ayplug` download.*
+
 ## Native packages
 
 Choose the Windows x64 or Linux x64 `.ayplug.zip` from
